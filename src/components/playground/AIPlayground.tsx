@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { AudioLines, Check, ChevronRight, CircleStop, Play, RotateCcw, Video, Youtube } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -16,6 +17,7 @@ const stageCopy = [
 ]
 
 export function AIPlayground() {
+  const reduceMotion = useReducedMotion()
   const [source, setSource] = useState<keyof typeof sourceData>('Audio')
   const [stage, setStage] = useState(-1)
   const [running, setRunning] = useState(false)
@@ -28,9 +30,9 @@ export function AIPlayground() {
       const next = value + 1
       if (next >= stageNames.length - 1) setRunning(false)
       return next
-    }), 650)
+    }), reduceMotion ? 80 : 650)
     return () => window.clearTimeout(timeout)
-  }, [stage, running])
+  }, [stage, running, reduceMotion])
 
   function run() { setStage(0); setRunning(true) }
   function reset() { setStage(-1); setRunning(false) }

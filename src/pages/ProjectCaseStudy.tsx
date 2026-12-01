@@ -9,7 +9,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 export default function ProjectCaseStudy() {
   const { slug } = useParams()
   const project = projects.find((item) => item.slug === slug)
-  useDocumentTitle(project ? `${project.name} case study — Sridhar Naik VS` : 'Project not found — Sridhar Naik VS')
+  useDocumentTitle(
+    project ? `${project.name} case study — Sridhar Naik VS` : 'Project not found — Sridhar Naik VS',
+    project?.summary ?? 'The requested portfolio case study could not be found.',
+  )
   if (!project) return <Navigate to="/404" replace />
   const index = projects.indexOf(project)
   const next = projects[(index + 1) % projects.length]

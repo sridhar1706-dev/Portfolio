@@ -25,7 +25,7 @@ export function ArchitectureExplorer({ nodes, accent }: { nodes: ArchitectureNod
     const row = Math.floor(index / 3)
     const columnIndex = index % 3
     const column = row % 2 === 0 ? columnIndex : 2 - columnIndex
-    return { id: node.id, type: 'system', position: { x: column * 275, y: row * 135 }, data: { ...node, onSelect: () => setSelected(node) } }
+    return { id: node.id, type: 'system', focusable: false, position: { x: column * 275, y: row * 135 }, data: { ...node, onSelect: () => setSelected(node) } }
   }), [nodes])
   const edges = useMemo(() => nodes.slice(1).map((node, index) => ({ id: `e-${index}`, source: nodes[index].id, target: node.id, animated: true, style: { stroke: accent }, markerEnd: { type: MarkerType.ArrowClosed, color: accent } })), [nodes, accent])
   const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => setSelected(node.data as ArchitectureNode), [])

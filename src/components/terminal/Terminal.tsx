@@ -38,7 +38,8 @@ export function Terminal() {
         {entries.map((entry, index) => <div className="terminal-entry" key={`${entry.command}-${index}`}><p><b>~</b> <span>$</span> {entry.command}</p><div>{entry.output}</div></div>)}
         <form onSubmit={submit} className="terminal-prompt">
           <label htmlFor="terminal-command" className="sr-only">Terminal command</label><b>~</b><span>$</span>
-          <input ref={inputRef} id="terminal-command" value={value} onChange={(e) => setValue(e.target.value)} autoComplete="off" spellCheck={false} placeholder="type a command…" />
+          <input ref={inputRef} id="terminal-command" value={value} onChange={(e) => setValue(e.target.value)} maxLength={80} aria-describedby="terminal-help" autoComplete="off" spellCheck={false} placeholder="type a command…" />
+          <span id="terminal-help" className="sr-only">Type help to list available commands, then press Enter.</span>
         </form>
       </div>
     </section>
