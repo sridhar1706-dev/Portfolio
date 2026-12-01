@@ -1,0 +1,48 @@
+import { FormEvent, useState } from 'react'
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
+import { profile } from '../../data/portfolio'
+import { Reveal } from '../ui/Reveal'
+
+type FormState = { name: string; email: string; message: string }
+const initialForm = { name: '', email: '', message: '' }
+
+export function Contact() {
+  const [form, setForm] = useState<FormState>(initialForm)
+  const [errors, setErrors] = useState<Partial<FormState>>({})
+  const [copied, setCopied] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    const next: Partial<FormState> = {}
+    if (form.name.trim().length < 2) next.name = 'Please enter your name.'
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.'
+    if (form.message.trim().length < 10) next.message = 'Add a little more detail (at least 10 characters).'
+    setErrors(next)
+    if (Object.keys(next).length) { setSubmitted(false); return }
+    setSubmitted(true)
+    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`)
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} <${form.email}>`)
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+  }
+
+  async function copyEmail() {
+    await navigator.clipboard.writeText(profile.email); setCopied(true); window.setTimeout(() => setCopied(false), 1800)
+  }
+
+  return (
+    <section id="contact" className="contact section-shell">
+      <Reveal className="contact-intro"><p className="eyebrow"><span />Contact</p><h2>Have a system worth building?</h2><p>Tell me about the product, engineering problem or AI workflow you're working through.</p><div className="contact-details"><button onClick={copyEmail}><Mail />{profile.email}{copied ? <Check /> : <Copy />}</button><a href={profile.github} target="_blank" rel="noreferrer"><Github />github.com/sridhar1706-dev<ArrowUpRight /></a>{profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin />LinkedIn<ArrowUpRight /></a>}<a href={`tel:${profile.phone.replace(/\s/g, '')}`}><Phone />{profile.phone}</a><span><MapPin />{profile.location}</span></div></Reveal>
+      <Reveal className="contact-form-wrap">
+        <form onSubmit={submit} noValidate>
+          <div className="form-note"><i /> Opens your email client after validation. No message is sent by this website.</div>
+          <label>Name<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-invalid={!!errors.name} />{errors.name && <small>{errors.name}</small>}</label>
+          <label>Email<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-invalid={!!errors.email} />{errors.email && <small>{errors.email}</small>}</label>
+          <label>What are you building?<textarea rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} aria-invalid={!!errors.message} />{errors.message && <small>{errors.message}</small>}</label>
+          <button className="button primary" type="submit">Compose email <ArrowUpRight /></button>
+          {submitted && <p className="form-success" role="status"><Check /> Your email application should now be open with the message prepared.</p>}
+        </form>
+      </Reveal>
+    </section>
+  )
+}
