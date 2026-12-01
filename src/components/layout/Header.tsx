@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { profile } from '../../data/portfolio'
 
 const links = [
-  ['Home', '/#home'], ['Projects', '/#projects'], ['Engineering', '/#engineering'], ['About', '/#about'], ['Contact', '/#contact'],
+  ['Projects', '/#projects'], ['AI Demo', '/#ai-playground'], ['Tech Stack', '/#engineering'], ['Experience', '/#experience'], ['Contact', '/#contact'],
 ]
 
 export function Header() {

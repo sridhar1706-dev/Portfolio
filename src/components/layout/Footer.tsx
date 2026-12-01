@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-main">
         <div><strong>{profile.name}</strong><span>{profile.role}</span></div>
-        <nav aria-label="Footer navigation"><a href="/#projects">Projects</a><a href="/#engineering">Engineering</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+        <nav aria-label="Footer navigation"><a href="/#projects">Projects</a><a href="/#ai-playground">AI Demo</a><a href="/#engineering">Tech Stack</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a></nav>
         <div className="footer-links"><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={`mailto:${profile.email}`}>Email ↗</a></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}</span><span>Bangalore, India · <i className="status-dot" /> Local time <Time /></span></div>

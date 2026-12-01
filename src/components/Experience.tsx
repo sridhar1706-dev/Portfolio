@@ -4,8 +4,8 @@ import { SectionHeading } from './ui/SectionHeading'
 
 export function Experience() {
   return (
-    <section className="experience section-shell">
-      <Reveal><SectionHeading eyebrow="Experience" title="Building across the product stack." /></Reveal>
+    <section id="experience" className="experience section-shell">
+      <Reveal><SectionHeading eyebrow="Experience" title="Software engineering across AI, product and backend systems." text="Production contributions at Inobeta Solutions across three distinct engineering domains." /></Reveal>
       <Reveal className="timeline">
         <div className="timeline-rail"><i /></div>
         <div className="timeline-meta"><span>Aug 2024 — Present</span><small>Bangalore, India</small></div>

@@ -18,13 +18,13 @@ export default function ProjectCaseStudy() {
   const next = projects[(index + 1) % projects.length]
   return (
     <article className="case-study" style={{ '--project-accent': project.accent } as React.CSSProperties}>
-      <header className="case-hero section-shell"><Link className="back-link" to="/#projects"><ArrowLeft /> All projects</Link><div className="case-kicker">Case study · {project.category}</div><h1>{project.name}</h1><p>{project.summary}</p><div className="case-meta"><div><span>Role</span><strong>{project.role}</strong></div><div><span>Project scope</span><strong>{project.metrics.join(' · ')}</strong></div></div><ProjectVisual type={project.slug} /></header>
+      <header className="case-hero section-shell"><Link className="back-link" to="/#projects"><ArrowLeft /> All projects</Link><div className="case-kicker">Engineering case study · {project.category}</div><h1>{project.name}</h1><p>{project.summary}</p><div className="case-meta"><div><span>My role</span><strong>{project.role}</strong></div><div><span>Verified scale</span><strong>{project.metrics.join(' · ')}</strong></div><div><span>Core stack</span><strong>{project.stack.slice(0, 4).join(' · ')}</strong></div></div><ProjectVisual type={project.slug} /></header>
       <div className="case-body section-shell">
         <Reveal className="case-overview"><div><p className="eyebrow"><span />Overview</p><h2>Engineering context</h2></div><p>{project.context}</p></Reveal>
-        <div className="case-split"><Reveal><small>01 / Challenge</small><h2>The problem to solve</h2><p>{project.challenge}</p></Reveal><Reveal><small>02 / Solution</small><h2>The engineering response</h2><p>{project.solution}</p></Reveal></div>
+        <div className="case-split"><Reveal><small>01 / Production challenge</small><h2>What the system needed to solve</h2><p>{project.challenge}</p></Reveal><Reveal><small>02 / My contribution</small><h2>What I engineered</h2><p>{project.solution}</p></Reveal></div>
         <Reveal className="case-stack"><p className="eyebrow"><span />Technology</p><div>{project.stack.map((item) => <span key={item}>{item}</span>)}</div></Reveal>
         <Reveal className="architecture-section"><p className="eyebrow"><span />Architecture explorer</p><h2>A conceptual view of the workflow.</h2><ArchitectureExplorer nodes={project.nodes} accent={project.accent} /></Reveal>
-        <div className="case-split outcomes"><Reveal><small>03 / Impact</small><h2>Verified outcomes</h2><ul>{project.impact.map((item) => <li key={item}><CheckCircle2 />{item}</li>)}</ul></Reveal><Reveal><small>04 / Reflection</small><h2>What I learned</h2><p>{project.learning}</p></Reveal></div>
+        <div className="case-split outcomes"><Reveal><small>03 / Measurable impact</small><h2>Verified production outcomes</h2><ul>{project.impact.map((item) => <li key={item}><CheckCircle2 />{item}</li>)}</ul></Reveal><Reveal><small>04 / Engineering takeaway</small><h2>What the work reinforced</h2><p>{project.learning}</p></Reveal></div>
       </div>
       <Link className="next-case section-shell" to={`/projects/${next.slug}`}><span>Next case study</span><strong>{next.name}</strong><ArrowRight /></Link>
     </article>

@@ -14,7 +14,7 @@ const outputs: Record<string, string> = {
 }
 
 export function Terminal() {
-  const [entries, setEntries] = useState<Entry[]>([{ command: 'welcome', output: 'Portfolio system ready. Type “help” to explore.' }])
+  const [entries, setEntries] = useState<Entry[]>([{ command: 'profile', output: 'Full Stack & AI Engineer · React · FastAPI · ASP.NET Core · RAG. Type “help” to explore.' }])
   const [value, setValue] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 

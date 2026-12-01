@@ -11,6 +11,7 @@ export type Project = {
   category: string
   role: string
   summary: string
+  recruiterSummary: string
   context: string
   challenge: string
   solution: string

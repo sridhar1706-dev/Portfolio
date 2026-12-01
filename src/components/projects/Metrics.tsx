@@ -37,7 +37,7 @@ function Counter({ value, prefix = '', suffix = '' }: { value: number; prefix?: 
 export function Metrics() {
   return (
     <section className="metrics-wrap section-shell" aria-labelledby="metrics-title">
-      <Reveal><div className="metrics-intro"><p className="eyebrow"><span />Verified scale</p><h2 id="metrics-title">Production work, measured in real systems.</h2></div></Reveal>
+      <Reveal><div className="metrics-intro"><p className="eyebrow"><span />Verified impact</p><h2 id="metrics-title">Production experience with measurable scale.</h2></div></Reveal>
       <div className="metrics-grid">
         {metrics.map((metric, index) => <Reveal key={metric.label} className="metric"><small>0{index + 1}</small><strong aria-label={`${metric.prefix ?? ''}${metric.value.toLocaleString('en-IN')}${metric.suffix ?? ''}`}><Counter {...metric} /></strong><h3>{metric.label}</h3><p>{metric.context}</p></Reveal>)}
       </div>
