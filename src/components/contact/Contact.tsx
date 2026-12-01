@@ -36,9 +36,9 @@ export function Contact() {
       <Reveal className="contact-form-wrap">
         <form onSubmit={submit} noValidate>
           <div className="form-note"><i /> Opens your email client after validation. No message is sent by this website.</div>
-          <label>Name<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-invalid={!!errors.name} />{errors.name && <small>{errors.name}</small>}</label>
-          <label>Email<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-invalid={!!errors.email} />{errors.email && <small>{errors.email}</small>}</label>
-          <label>What are you building?<textarea rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} aria-invalid={!!errors.message} />{errors.message && <small>{errors.message}</small>}</label>
+          <label>Name<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} />{errors.name && <small id="name-error" role="alert">{errors.name}</small>}</label>
+          <label>Email<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} />{errors.email && <small id="email-error" role="alert">{errors.email}</small>}</label>
+          <label>What are you building?<textarea rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-error' : undefined} />{errors.message && <small id="message-error" role="alert">{errors.message}</small>}</label>
           <button className="button primary" type="submit">Compose email <ArrowUpRight /></button>
           {submitted && <p className="form-success" role="status"><Check /> Your email application should now be open with the message prepared.</p>}
         </form>

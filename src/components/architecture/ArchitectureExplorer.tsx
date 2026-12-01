@@ -5,16 +5,28 @@ import type { ArchitectureNode } from '../../types'
 
 const icons = { input: RadioTower, process: Boxes, data: Database, output: FileOutput }
 
-function SystemNode({ data }: NodeProps<Node<{ label: string; detail: string; group: ArchitectureNode['group'] }>>) {
+type SystemNodeData = ArchitectureNode & { onSelect: () => void }
+
+function SystemNode({ data }: NodeProps<Node<SystemNodeData>>) {
   const Icon = icons[data.group]
-  return <div className={`system-node node-${data.group}`} tabIndex={0} aria-label={`${data.label}. ${data.detail}`}><Handle type="target" position={Position.Left} /><Icon size={16} /><span>{data.label}</span><Handle type="source" position={Position.Right} /></div>
+  return <button type="button" onClick={data.onSelect} onKeyDown={(event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      data.onSelect()
+    }
+  }} className={`system-node node-${data.group}`} aria-label={`${data.label}. ${data.detail}`}><Handle type="target" position={Position.Left} /><Icon size={16} /><span>{data.label}</span><Handle type="source" position={Position.Right} /></button>
 }
 
 const nodeTypes = { system: SystemNode }
 
 export function ArchitectureExplorer({ nodes, accent }: { nodes: ArchitectureNode[]; accent: string }) {
   const [selected, setSelected] = useState<ArchitectureNode | null>(nodes[0])
-  const flowNodes = useMemo(() => nodes.map((node, index) => ({ id: node.id, type: 'system', position: { x: index * 205, y: index % 2 ? 115 : 30 }, data: node })), [nodes])
+  const flowNodes = useMemo(() => nodes.map((node, index) => {
+    const row = Math.floor(index / 3)
+    const columnIndex = index % 3
+    const column = row % 2 === 0 ? columnIndex : 2 - columnIndex
+    return { id: node.id, type: 'system', position: { x: column * 275, y: row * 135 }, data: { ...node, onSelect: () => setSelected(node) } }
+  }), [nodes])
   const edges = useMemo(() => nodes.slice(1).map((node, index) => ({ id: `e-${index}`, source: nodes[index].id, target: node.id, animated: true, style: { stroke: accent }, markerEnd: { type: MarkerType.ArrowClosed, color: accent } })), [nodes, accent])
   const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => setSelected(node.data as ArchitectureNode), [])
   return (

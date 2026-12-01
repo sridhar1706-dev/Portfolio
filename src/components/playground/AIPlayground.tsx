@@ -44,14 +44,14 @@ export function AIPlayground() {
         <Reveal className="source-panel">
           <div className="panel-head"><span>01</span><h3>Choose source</h3></div>
           <div className="source-tabs" role="group" aria-label="Demo source type">
-            {(['Audio', 'Video', 'YouTube'] as const).map((item) => <button key={item} className={source === item ? 'active' : ''} onClick={() => choose(item)}>{item === 'Audio' ? <AudioLines /> : item === 'Video' ? <Video /> : <Youtube />}{item}</button>)}
+            {(['Audio', 'Video', 'YouTube'] as const).map((item) => <button key={item} aria-pressed={source === item} className={source === item ? 'active' : ''} onClick={() => choose(item)}>{item === 'Audio' ? <AudioLines /> : item === 'Video' ? <Video /> : <Youtube />}{item}</button>)}
           </div>
           <div className="demo-file"><div className="waveform">{Array.from({ length: 32 }).map((_, i) => <i key={i} style={{ height: `${8 + (i * 7) % 27}px` }} />)}</div><div><span>demo_{source.toLowerCase()}.sample</span><small>Sample educational content · 00:42</small></div></div>
           <button className="button primary run-button" onClick={running ? reset : run}>{running ? <><RotateCcw size={16} /> Reset pipeline</> : <><Play size={16} /> Run simulation</>}</button>
         </Reveal>
-        <Reveal className="pipeline-panel">
+        <Reveal className="pipeline-panel" >
           <div className="panel-head"><span>02</span><h3>Pipeline trace</h3><small>{stage < 0 ? 'idle' : running ? 'processing' : 'complete'}</small></div>
-          <div className="pipeline-stages">
+          <div className="pipeline-stages" aria-live="polite">
             {stageNames.map((name, index) => <div key={name} className={`pipeline-stage ${stage === index && running ? 'current' : ''} ${stage >= index ? 'done' : ''}`}><div>{stage > index || (!running && stage === index) ? <Check /> : <span>{index + 1}</span>}</div><section><strong>{name}</strong><small>{stage >= index ? stageCopy[index] : 'Waiting for previous stage'}</small></section>{index < stageNames.length - 1 && <ChevronRight />}</div>)}
           </div>
         </Reveal>
