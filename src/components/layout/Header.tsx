@@ -48,12 +48,12 @@ export function Header() {
           {links.map(([label, href], index) => <a ref={index === 0 ? firstLinkRef : undefined} key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
           <div className="nav-mobile-actions">
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-            <a href="/resume.html" download>Résumé</a>
+            <a href="/SridharNaik_Resume-AI.pdf" download="SridharNaik_Resume-AI.pdf">Résumé</a>
           </div>
         </nav>
         <div className="nav-actions">
           <a className="icon-button" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={17} /></a>
-          <a className="nav-resume" href="/resume.html" download><FileDown size={15} /> Résumé</a>
+          <a className="nav-resume" href="/SridharNaik_Resume-AI.pdf" download="SridharNaik_Resume-AI.pdf"><FileDown size={15} /> Résumé</a>
           <button ref={menuButtonRef} className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>

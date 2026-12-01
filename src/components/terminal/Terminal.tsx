@@ -23,7 +23,7 @@ export function Terminal() {
     if (!command) return
     if (command === 'clear') { setEntries([]); setValue(''); return }
     if (command === 'github') window.open(profile.github, '_blank', 'noopener,noreferrer')
-    if (command === 'resume') window.open('/resume.html', '_blank', 'noopener,noreferrer')
+    if (command === 'resume') window.open('/SridharNaik_Resume-AI.pdf', '_blank', 'noopener,noreferrer')
     const output = outputs[command] ?? (command === 'github' ? 'Opening GitHub profile…' : command === 'resume' ? 'Opening résumé…' : `Command not found: ${command}. Try “help”.`)
     setEntries((current) => [...current, { command, output }].slice(-6))
     setValue('')
